@@ -1,0 +1,56 @@
+@model CitasMedicasApp.Models.Paciente
+@{
+    ViewData["Title"] = "Editar Paciente";
+}
+
+<a asp-action="Index" class="back-link">← Volver a Pacientes</a>
+
+<div class="page-header">
+    <h1 class="page-title">Editar Paciente</h1>
+</div>
+
+<div class="form-card">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="NumeroDocumento"></label>
+                <input asp-for="NumeroDocumento" />
+                <span asp-validation-for="NumeroDocumento" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Celular"></label>
+                <input asp-for="Celular" />
+                <span asp-validation-for="Celular" class="field-error"></span>
+            </div>
+            <div class="form-group full">
+                <label asp-for="NombresApellidos"></label>
+                <input asp-for="NombresApellidos" />
+                <span asp-validation-for="NombresApellidos" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Genero"></label>
+                <select asp-for="Genero">
+                    <option value="Hombre">Hombre</option>
+                    <option value="Mujer">Mujer</option>
+                    <option value="Otro">Otro</option>
+                </select>
+                <span asp-validation-for="Genero" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaNacimiento"></label>
+                <input asp-for="FechaNacimiento" type="date" />
+            </div>
+            <div class="form-group full">
+                <label asp-for="CorreoElectronico"></label>
+                <input asp-for="CorreoElectronico" type="email" />
+                <span asp-validation-for="CorreoElectronico" class="field-error"></span>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-warning">Actualizar Paciente</button>
+            <a asp-action="Index" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>

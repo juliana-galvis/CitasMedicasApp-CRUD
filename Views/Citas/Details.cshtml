@@ -1,0 +1,40 @@
+@model CitasMedicasApp.Models.Cita
+@{
+    ViewData["Title"] = "Detalle Cita";
+}
+
+<a asp-action="Index" class="back-link">← Volver a Citas</a>
+
+<div class="page-header">
+    <h1 class="page-title">Detalle de Cita</h1>
+</div>
+
+<div class="details-card">
+    <div class="detail-row">
+        <span class="detail-label">Paciente</span>
+        <span class="detail-value"><strong>@(Model.Paciente?.NombresApellidos ?? "—")</strong></span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Médico / Terapista</span>
+        <span class="detail-value">@Model.Medico</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Fecha y Hora</span>
+        <span class="detail-value">@Model.FechaHora.ToString("dddd dd 'de' MMMM 'de' yyyy 'a las' HH:mm", new System.Globalization.CultureInfo("es-CO"))</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Estado</span>
+        <span class="detail-value">
+            <span class="badge badge-@Model.Estado.ToLower()">@Model.Estado</span>
+        </span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Notas</span>
+        <span class="detail-value">@(string.IsNullOrEmpty(Model.Notas) ? "—" : Model.Notas)</span>
+    </div>
+</div>
+
+<div class="form-actions" style="margin-top:1.5rem">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Eliminar</a>
+</div>

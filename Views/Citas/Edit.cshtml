@@ -1,0 +1,50 @@
+@model CitasMedicasApp.Models.Cita
+@{
+    ViewData["Title"] = "Editar Cita";
+}
+
+<a asp-action="Index" class="back-link">← Volver a Citas</a>
+
+<div class="page-header">
+    <h1 class="page-title">Editar Cita</h1>
+</div>
+
+<div class="form-card">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <div class="form-grid">
+            <div class="form-group full">
+                <label asp-for="PacienteId"></label>
+                <select asp-for="PacienteId" asp-items="ViewBag.Pacientes">
+                    <option value="">— Seleccionar paciente —</option>
+                </select>
+                <span asp-validation-for="PacienteId" class="field-error"></span>
+            </div>
+            <div class="form-group full">
+                <label asp-for="Medico"></label>
+                <select asp-for="Medico" asp-items="ViewBag.Medicos">
+                    <option value="">— Seleccionar médico —</option>
+                </select>
+                <span asp-validation-for="Medico" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaHora"></label>
+                <input asp-for="FechaHora" type="datetime-local" />
+                <span asp-validation-for="FechaHora" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Estado"></label>
+                <select asp-for="Estado" asp-items="ViewBag.Estados"></select>
+            </div>
+            <div class="form-group full">
+                <label asp-for="Notas"></label>
+                <textarea asp-for="Notas"></textarea>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-warning">Actualizar Cita</button>
+            <a asp-action="Index" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,56 @@
+@model List<CitasMedicasApp.Models.Paciente>
+@{
+    ViewData["Title"] = "Pacientes";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Pacientes</h1>
+        <p class="page-subtitle">@Model.Count paciente(s) registrado(s)</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">➕ Nuevo Paciente</a>
+</div>
+
+<div class="card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <div class="empty-icon">👤</div>
+            <div class="empty-text">No hay pacientes registrados aún.</div>
+        </div>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Documento</th>
+                    <th>Nombres y Apellidos</th>
+                    <th>Celular</th>
+                    <th>Género</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.NumeroDocumento</td>
+                        <td><strong>@p.NombresApellidos</strong></td>
+                        <td>@p.Celular</td>
+                        <td>@p.Genero</td>
+                        <td>@(p.CorreoElectronico ?? "—")</td>
+                        <td>
+                            <div class="actions-cell">
+                                <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-outline btn-sm">Ver</a>
+                                <a asp-action="Edit"    asp-route-id="@p.Id" class="btn btn-warning btn-sm">Editar</a>
+                                <a asp-action="Delete"  asp-route-id="@p.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

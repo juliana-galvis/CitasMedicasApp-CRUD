@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Sistema de Reserva de Citas</h1>
+        <p class="page-subtitle">Piedrazul · Panel de administración</p>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-number">@ViewBag.TotalPacientes</div>
+        <div class="stat-label">Pacientes registrados</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">@ViewBag.TotalCitas</div>
+        <div class="stat-label">Citas totales</div>
+    </div>
+    <div class="stat-card warn">
+        <div class="stat-number">@ViewBag.CitasPendientes</div>
+        <div class="stat-label">Citas pendientes</div>
+    </div>
+    <div class="stat-card info">
+        <div class="stat-number">@ViewBag.CitasHoy</div>
+        <div class="stat-label">Citas para hoy</div>
+    </div>
+</div>
+
+<div class="dashboard-actions">
+    <a asp-controller="Pacientes" asp-action="Index" class="btn btn-secondary">
+        👥 Ver Pacientes
+    </a>
+    <a asp-controller="Pacientes" asp-action="Create" class="btn btn-outline">
+        ➕ Nuevo Paciente
+    </a>
+    <a asp-controller="Citas" asp-action="Index" class="btn btn-secondary">
+        📅 Ver Citas
+    </a>
+    <a asp-controller="Citas" asp-action="Create" class="btn btn-primary">
+        ➕ Agendar Cita
+    </a>
+</div>

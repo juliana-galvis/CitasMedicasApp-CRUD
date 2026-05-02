@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – Piedrazul · Citas Médicas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+            <span class="brand-icon">⚕</span>
+            <span class="brand-name">Piedrazul</span>
+        </a>
+        <div class="navbar-links">
+            <a asp-controller="Home" asp-action="Index">Inicio</a>
+            <a asp-controller="Pacientes" asp-action="Index">Pacientes</a>
+            <a asp-controller="Citas" asp-action="Index">Citas</a>
+        </div>
+    </nav>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-success">
+            <span>✓</span> @TempData["Success"]
+        </div>
+    }
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <p>Piedrazul · Sistema de Reserva de Citas Médicas · Universidad del Cauca 2026</p>
+    </footer>
+
+</body>
+</html>

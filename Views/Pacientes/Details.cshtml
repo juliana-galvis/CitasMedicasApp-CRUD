@@ -1,0 +1,38 @@
+@model CitasMedicasApp.Models.Paciente
+@{
+    ViewData["Title"] = "Detalle Paciente";
+}
+
+<a asp-action="Index" class="back-link">← Volver a Pacientes</a>
+
+<div class="page-header">
+    <h1 class="page-title">@Model.NombresApellidos</h1>
+</div>
+
+<div class="details-card">
+    <div class="detail-row">
+        <span class="detail-label">Documento</span>
+        <span class="detail-value">@Model.NumeroDocumento</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Celular</span>
+        <span class="detail-value">@Model.Celular</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Género</span>
+        <span class="detail-value">@Model.Genero</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Fecha de Nacimiento</span>
+        <span class="detail-value">@(Model.FechaNacimiento.HasValue ? Model.FechaNacimiento.Value.ToString("dd/MM/yyyy") : "—")</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Correo</span>
+        <span class="detail-value">@(Model.CorreoElectronico ?? "—")</span>
+    </div>
+</div>
+
+<div class="form-actions" style="margin-top:1.5rem">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Eliminar</a>
+</div>

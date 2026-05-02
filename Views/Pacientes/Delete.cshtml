@@ -1,0 +1,37 @@
+@model CitasMedicasApp.Models.Paciente
+@{
+    ViewData["Title"] = "Eliminar Paciente";
+}
+
+<a asp-action="Index" class="back-link">← Volver a Pacientes</a>
+
+<div class="page-header">
+    <h1 class="page-title">Eliminar Paciente</h1>
+</div>
+
+<div class="details-card">
+    <div class="delete-box">
+        ⚠️ ¿Está seguro de eliminar este paciente? También se eliminarán sus citas asociadas.
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Nombre</span>
+        <span class="detail-value"><strong>@Model.NombresApellidos</strong></span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Documento</span>
+        <span class="detail-value">@Model.NumeroDocumento</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Celular</span>
+        <span class="detail-value">@Model.Celular</span>
+    </div>
+
+    <form asp-action="Delete" method="post" style="margin-top:1.5rem">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+            <a asp-action="Index" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>

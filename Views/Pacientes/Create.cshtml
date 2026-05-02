@@ -1,0 +1,57 @@
+@model CitasMedicasApp.Models.Paciente
+@{
+    ViewData["Title"] = "Nuevo Paciente";
+}
+
+<a asp-action="Index" class="back-link">← Volver a Pacientes</a>
+
+<div class="page-header">
+    <h1 class="page-title">Registrar Paciente</h1>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="NumeroDocumento"></label>
+                <input asp-for="NumeroDocumento" placeholder="Ej: 1061234567" />
+                <span asp-validation-for="NumeroDocumento" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Celular"></label>
+                <input asp-for="Celular" placeholder="Ej: 3101234567" />
+                <span asp-validation-for="Celular" class="field-error"></span>
+            </div>
+            <div class="form-group full">
+                <label asp-for="NombresApellidos"></label>
+                <input asp-for="NombresApellidos" placeholder="Nombre completo" />
+                <span asp-validation-for="NombresApellidos" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Genero"></label>
+                <select asp-for="Genero">
+                    <option value="">— Seleccionar —</option>
+                    <option value="Hombre">Hombre</option>
+                    <option value="Mujer">Mujer</option>
+                    <option value="Otro">Otro</option>
+                </select>
+                <span asp-validation-for="Genero" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaNacimiento"></label>
+                <input asp-for="FechaNacimiento" type="date" />
+                <span asp-validation-for="FechaNacimiento" class="field-error"></span>
+            </div>
+            <div class="form-group full">
+                <label asp-for="CorreoElectronico"></label>
+                <input asp-for="CorreoElectronico" type="email" placeholder="correo@ejemplo.com (opcional)" />
+                <span asp-validation-for="CorreoElectronico" class="field-error"></span>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar Paciente</button>
+            <a asp-action="Index" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>
